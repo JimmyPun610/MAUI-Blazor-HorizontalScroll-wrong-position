@@ -1,0 +1,98 @@
+﻿@using System.Collections.ObjectModel
+
+<CascadingValue Value="this" IsFixed="true">
+    <div class="stepper">
+        <div class="stepper-top p-2">
+            <div class="stepper-title">
+                @CurrentTitle
+            </div>
+
+            <div class="stepper-count">
+                Step @(_index + 1) of @_steps.Count
+            </div>
+        </div>
+        <div class="stepper-header p-2" role="tablist">
+            <div class="stepper-track">
+                @for (var i = 0; i < _steps.Count; i++)
+                {
+                    var stepIndex = i;
+                    var isActive = stepIndex == _index;
+                    var isDone = stepIndex < _index;
+
+                    <div class="stepper-item">
+                        <button class="stepper-dot @(isActive ? "active" : "") @(isDone ? "done" : "")"
+                                type="button"
+                                @onclick="() => SetIndex(stepIndex)">
+                            @if (isDone)
+                            {
+                                <i class="fa-solid fa-check"></i>
+                            }
+                            else
+                            {
+                                <span class="num">@(stepIndex + 1)</span>
+                            }
+                        </button>
+                       
+                    </div>
+                    @if (stepIndex < _steps.Count - 1)
+                    {
+                        <div class="stepper-line @(isDone ? "done" : "")"></div>
+                    }
+               
+                }
+            </div>
+        </div>
+        <div class="stepper-body">
+            @if (_steps.Count > 0)
+            {
+                @_steps[_index].ChildContent
+            }
+        </div>
+        <!-- registration host: renders StepperStep children once so they can call RegisterStep -->
+        <div style="display:none">
+            @ChildContent
+        </div>
+    </div>
+</CascadingValue>
+
+@code
+{
+    private readonly List<StepDefinition> _steps = new();
+    private int _index;
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback<int> IndexChanged { get; set; }
+
+    public int Index => _index;
+    public int Count => _steps.Count;
+
+    public Task Next() => SetIndex(_index + 1);
+    public Task Back() => SetIndex(_index - 1);
+
+    public async Task SetIndex(int index)
+    {
+        if (_steps.Count == 0) return;
+
+        index = Math.Clamp(index, 0, _steps.Count - 1);
+
+        _index = index;
+
+        if (IndexChanged.HasDelegate)
+            await IndexChanged.InvokeAsync(_index);
+
+        StateHasChanged();
+    }
+
+    internal void RegisterStep(StepDefinition step)
+    {
+        _steps.Add(step);
+        _index = Math.Clamp(_index, 0, _steps.Count - 1);
+    }
+
+    internal sealed record StepDefinition(string Title, RenderFragment ChildContent);
+
+    private string CurrentTitle =>
+    (_steps.Count > 0 && _index >= 0 && _index < _steps.Count)
+        ? _steps[_index].Title
+        : string.Empty;
+}

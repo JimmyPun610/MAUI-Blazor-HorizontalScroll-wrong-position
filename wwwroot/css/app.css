@@ -1,0 +1,182 @@
+﻿:root {
+    /* Popup */
+    --color-popup-background: rgba(0, 0, 0, 0.267);
+    --color-popup-overlay-background: rgba(247, 249, 250, 0.95);
+    /* Primary & Secondary */
+    --color-light-primary: rgba(178, 224, 204, 1);
+    --color-primary: rgba(0, 123, 75, 1);
+    --color-secondary: rgba(0, 87, 63, 1);
+    /* Title */
+    --color-title: rgba(33, 33, 33, 1);
+    --color-title-background: rgba(255, 255, 255, 1);
+    /* Text & Placeholder */
+    --color-primary-text: rgba(19, 25, 42, 1);
+    --color-primary-placeholder: rgba(54, 61, 78, 1);
+    --color-primary-entry: rgba(33, 33, 33, 1);
+    --color-primary-placeholder-half: rgba(191, 1c91, 191, 1);
+    --color-grey-text: rgba(124, 132, 152, 1);
+    /* Error & Delete */
+    --color-primary-error: rgba(176, 0, 32, 1);
+    --color-primary-delete: rgba(211, 47, 47, 1);
+    --color-red: rgba(209, 16, 34, 1);
+    --color-red-2: rgba(222, 80, 93, 1);
+    /* Specific hues */
+    --color-red-3: rgba(94, 11, 28, 1);
+    --color-blue-03: rgba(46, 113, 186, 1);
+    --color-blue-04: rgba(0, 154, 232, 1);
+    --color-blue-05: rgba(23, 163, 184, 1);
+    --color-green-pale: rgba(239, 245, 243, 1);
+    --color-blue-pale: rgba(232, 243, 250, 1);
+    --color-steel-blue: rgba(64, 85, 106, 1);
+    /* Steel & Gray */
+    --color-steel: rgba(91, 98, 117, 1);
+    --color-light-steel: rgba(124, 132, 152, 1);
+    --color-light-gray: rgba(183, 187, 198, 1);
+    --color-light-gray-1: rgba(236, 236, 238, 1);
+    --color-light-gray-2: rgba(242, 243, 245, 1);
+    --color-light-gray-3: rgba(235, 237, 240, 1);
+    --color-light-gray-4: rgba(247, 251, 250, 1);
+    --color-gray-4: rgba(23, 23, 26, 1);
+    --color-gray-5: rgba(54, 61, 78, 1);
+    --color-gray-6: rgba(207, 210, 218, 1);
+    --color-transparent-gray: rgba(0, 0, 0, 0.6);
+    /* Yellow, Orange, Brown */
+    --color-yellow: rgba(255, 205, 50, 1);
+    --color-orange: rgba(234, 134, 0, 1);
+    --color-orange-2: rgba(255, 166, 0, 1);
+    --color-orange-3: rgba(207, 134, 1, 1);
+    --color-brown: rgba(133, 100, 4, 1);
+    --color-light-brown: rgba(255, 243, 205, 1);
+    /* Navy */
+    --color-navy: rgba(43, 91, 173, 1);
+    /* UI Backgrounds */
+    --color-empty-background: rgba(229, 229, 229, 1);
+    --color-page-background: rgba(247, 249, 250, 1);
+    --color-search-background: rgba(247, 247, 247, 1);
+    --color-low-sky-grey: rgba(86, 103, 137, 0.259);
+    /* Toast Backgrounds */
+    --color-toast-normal-background: rgba(242, 243, 245, 1);
+    --color-toast-success-background: rgba(197, 242, 199, 1);
+    --color-toast-warning-background: rgba(255, 248, 228, 1);
+    --color-toast-error-background: rgba(255, 237, 239, 1);
+    /* Toast Text Colors */
+    --color-toast-normal-text: rgba(23, 23, 26, 1);
+    --color-toast-success-text: rgba(0, 87, 63, 1);
+    --color-toast-warning-text: rgba(82, 63, 7, 1);
+    --color-toast-error-text: rgba(209, 16, 34, 1);
+    /* Task Status Colors */
+    --color-task-status-open: rgba(147, 112, 219, 1);
+    --color-task-status-scheduled: rgba(135, 206, 250, 1);
+    --color-task-status-in-progress: rgba(30, 144, 255, 1);
+    --color-task-status-on-hold: rgba(255, 165, 0, 1);
+    --color-task-status-completed-pending-approval: rgba(102, 205, 170, 1);
+    --color-task-status-completed: rgba(50, 205, 50, 1);
+    --color-task-status-closed: rgba(255, 69, 0, 1);
+    /* Other UI Colors */
+    --color-show-cached-selected-background: rgba(227, 228, 233, 1);
+    --color-mint-frost: rgba(230, 242, 237, 1);
+    /* Status Bar Colors */
+    --color-status-bar-dark-green: rgba(0, 87, 63, 1);
+    --color-status-bar-dark-brown: rgba(117, 77, 56, 1);
+    --color-status-bar-dark-purple: rgba(74, 50, 143, 1);
+    --color-status-bar-dark-navy: rgba(26, 65, 125, 1);
+    --color-status-bar-dark-red: rgba(139, 45, 58, 1);
+    --color-status-bar-dark-blue: rgba(1, 113, 181, 1);
+    --color-status-bar-dark-steel-blue: rgba(26, 46, 70, 1);
+    /* Special Cases */
+    --color-notification-brush: var(--color-red-2);
+    --color-label-heading: rgba(33, 33, 33, 1);
+    --color-label-normal: rgba(102, 102, 102, 1);
+}
+
+
+.stepper {
+    width: 100%;
+}
+
+.stepper-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stepper-title {
+    color: var(--color-primary);
+}
+
+.stepper-count {
+    color: var(--color-primary-text);
+}
+
+.stepper-header {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+    .stepper-header::-webkit-scrollbar {
+        display: none;
+    }
+
+.stepper-track {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.stepper-item,
+.stepper-dot,
+.stepper-line {
+    flex: 0 0 auto;
+}
+
+.stepper-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid var(--color-light-gray);
+    background: var(--color-title-background);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    padding: 0;
+}
+
+    .stepper-dot .num {
+        font-size: 14px;
+        line-height: 1;
+        color: var(--color-primary-text);
+    }
+
+    .stepper-dot.active {
+        border-color: var(--color-primary);
+    }
+
+    .stepper-dot.done {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-title-background);
+    }
+
+        .stepper-dot.done .num {
+            color: var(--color-title-background);
+        }
+
+.stepper-line {
+    height: 3px;
+    background: var(--color-light-gray);
+    width: 22px;
+}
+
+    .stepper-line.done {
+        background-color: var(--color-primary);
+    }
+
+html,
+body {
+    font-family: var(--font-vic-regular);
+    background-color: transparent;
+    height: 100%;
+    margin: 0;
+}

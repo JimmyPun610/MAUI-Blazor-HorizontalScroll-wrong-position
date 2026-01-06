@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiApp2", "MauiApp2.csproj", "{59C9849D-6BE0-4E59-831F-028E5C2F742F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{59C9849D-6BE0-4E59-831F-028E5C2F742F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59C9849D-6BE0-4E59-831F-028E5C2F742F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59C9849D-6BE0-4E59-831F-028E5C2F742F}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{59C9849D-6BE0-4E59-831F-028E5C2F742F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59C9849D-6BE0-4E59-831F-028E5C2F742F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2857A5DC-386F-43B8-A9CF-2AA6195B158A}
+	EndGlobalSection
+EndGlobal

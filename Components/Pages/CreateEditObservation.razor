@@ -1,0 +1,91 @@
+﻿@using System.ComponentModel
+@using MauiApp2.Components.Layout.Stepper;
+
+<StepperControl @ref="_stepper">
+    <StepperStep Title="Capture location">
+        <div>Line 1</div>
+        <div>Line 2</div>
+        <div>Line 3</div>
+        <div>Line 4</div>
+        <div>Line 5</div>
+        <div>Line 6</div>
+        <div>Line 7</div>
+        <div>Line 8</div>
+        <div>Line 9</div>
+        <div>Line 10</div>
+        <div>Line 11</div>
+        <div>Line 12</div>
+        <div>Line 13</div>
+        <div>Line 14</div>
+    </StepperStep>
+
+    <StepperStep Title="Details">
+        <div>Page 2</div>
+    </StepperStep>
+
+    <StepperStep Title="What Happened">
+        <div>Page 3</div>
+    </StepperStep>
+
+    <StepperStep Title="Additional Details">
+        <div>Page 4</div>
+    </StepperStep>
+
+    <StepperStep Title="Capture Photos & Documents">
+        <div>Page 5</div>
+    </StepperStep>
+
+    <StepperStep Title="Operations">
+        <div>Page 6</div>
+    </StepperStep>
+
+    <StepperStep Title="To-dos">
+        <div>Page 7</div>
+    </StepperStep>
+
+    <StepperStep Title="Capture Admiralty">
+        <div>Page 8</div>
+    </StepperStep>
+
+    <StepperStep Title="Review">
+        <div>Page 9</div>
+    </StepperStep>
+</StepperControl>
+
+
+@code {
+    private StepperControl? _stepper;
+
+ 
+    [Parameter] 
+    public int InitialIndex { get; set; } = 0;
+
+    private bool _initialIndexApplied;
+
+    protected override async void OnInitialized()
+    {
+       
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_initialIndexApplied)
+        {
+            _initialIndexApplied = true;
+            await _stepper.SetIndex(InitialIndex);
+        }
+    }
+
+    protected override Task OnParametersSetAsync()
+    {
+        return base.OnParametersSetAsync();
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        bool invokeStateChange = false;
+        invokeStateChange = true;
+        if (invokeStateChange)
+            InvokeAsync(StateHasChanged);
+
+    }
+}

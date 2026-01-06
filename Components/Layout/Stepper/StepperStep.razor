@@ -1,0 +1,20 @@
+﻿@code
+{
+    [CascadingParameter] public StepperControl? Owner { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+
+    private bool _registered;
+
+    protected override void OnParametersSet()
+    {
+        if (!_registered && Owner is not null)
+        {
+            Owner.RegisterStep(new StepperControl.StepDefinition(Title, ChildContent));
+            _registered = true;
+        }
+
+        if (Owner is null)
+            throw new InvalidOperationException("StepperStep must be used inside <StepperControl>.");
+    }
+}
